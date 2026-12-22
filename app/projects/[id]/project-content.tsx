@@ -308,7 +308,7 @@ export default function ProjectContent({
                 alt={`${displayTitle} screenshot ${currentImageIndex + 1}`}
                 fill
                 sizes="(max-width: 768px) 100vw, 72rem"
-                className="object-cover opacity-90 transition-all duration-1000"
+                className="object-contain opacity-90 transition-all duration-1000"
                 priority
               />
             </div>
