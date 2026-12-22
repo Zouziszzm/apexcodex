@@ -7,6 +7,7 @@ import { LifeTodosTrigger } from "@/components/home/life-todos";
 import { SpotifyNowPlaying } from "@/components/home/spotify-now-playing";
 import { ExperienceSection } from "@/components/sections/home/experience";
 import { ProjectsSection } from "@/components/sections/home/projects";
+import { SkillsSection } from "@/components/sections/home/skills";
 import { ContactSection } from "@/components/sections/home/contact";
 import { LocalTime } from "@/components/ui/local-time";
 import { HeaderControls } from "@/components/home/header-controls";
@@ -284,6 +285,7 @@ const HomePage = ({ projects }: HomePageProps) => {
           </div>
 
           <ExperienceSection />
+          <SkillsSection />
           <ProjectsSection projects={projects} />
           <ContactSection />
         </div>
