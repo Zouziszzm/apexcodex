@@ -1,12 +1,27 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useSyncExternalStore } from "react";
 import { gsap } from "gsap";
 import { useLocale } from "@/app/contexts/LocaleContext";
 import { DiaTextReveal } from "@/components/ui/dia-text-rv";
 import { SkillsHintDoodle } from "@/components/ui/editorial-doodles";
 import { TransitionLink } from "@/components/ui/transition-link";
 import { SKILL_CATEGORIES } from "@/data/skills";
+import {
+  SKILLS_SUBTITLES_EN,
+  SKILLS_SUBTITLES_JP,
+} from "@/data/skills-doodles";
+
+const noopSub = () => () => {};
+let cachedHomeSubtitleIdx: number | null = null;
+function getHomeSubtitleIdx(): number {
+  if (cachedHomeSubtitleIdx === null) {
+    cachedHomeSubtitleIdx = Math.floor(
+      Math.random() * SKILLS_SUBTITLES_EN.length,
+    );
+  }
+  return cachedHomeSubtitleIdx;
+}
 
 export function SkillsSection() {
   const { locale } = useLocale();
@@ -17,9 +32,14 @@ export function SkillsSection() {
     0,
   );
   const countText = `${String(SKILL_CATEGORIES.length).padStart(2, "0")} / ${String(totalSkills).padStart(2, "0")}`;
+  const subtitleIdx = useSyncExternalStore(
+    noopSub,
+    getHomeSubtitleIdx,
+    () => 0,
+  );
   const punText = isJp
-    ? "ADHD気質のテック好きによる技術インベントリ：船が沈まない程度には整理済み。"
-    : "An ADHD-powered tech junkie's inventory: organized just enough to not sink the ship.";
+    ? SKILLS_SUBTITLES_JP[subtitleIdx]
+    : SKILLS_SUBTITLES_EN[subtitleIdx];
 
   const onHover = () => {
     const pulse = pulseRef.current;

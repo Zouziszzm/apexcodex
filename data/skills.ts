@@ -137,7 +137,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     titleJp: "ハードウェア・ホームラボ",
     items: [
       { name: "MacBook Pro M5 Pro (24GB RAM, 1TB)" },
-      { name: "PC: Ryzen 9700X3D, RX 7600 XT 16GB, 48GB RAM" },
+      { name: "Workstation: Ryzen 9700X3D, RX 7600 XT 16GB, 48GB RAM" },
       { name: "NAS: AMD Bulldozer, 12GB DDR4, 1TB TrueNAS" },
       { name: "MSI 27\" 1440p 180Hz, Keychron V2 (65%), DeathAdder V2" },
       { name: "Samsung Galaxy Tab S9 FE (S Pen)" },
