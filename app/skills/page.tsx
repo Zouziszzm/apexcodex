@@ -194,7 +194,7 @@ export default function SkillsPage() {
                       </span>
                     </button>
 
-                    <div ref={(el) => { contentRefs.current[category.id] = el; }} className={isOpen || revealedDoodles[category.id] ? "overflow-visible" : "overflow-hidden"} style={{ height: 0, opacity: 0 }}>
+                    <div ref={(el) => { contentRefs.current[category.id] = el; }} data-locale-blur className={isOpen || revealedDoodles[category.id] ? "overflow-visible" : "overflow-hidden"} style={{ height: 0, opacity: 0 }}>
                       <ul className="mt-2 pl-3 flex flex-col gap-2">
                         {category.items.map((item, itemIdx) => {
                           const tier = levelToTier(item.level);

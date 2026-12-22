@@ -27,7 +27,7 @@ export function SkillsFilterView({
   onItemLeave: (key: string) => void;
 }) {
   return (
-    <div className="flex flex-col gap-2 border-b border-(--border) pb-4">
+    <div data-locale-blur className="flex flex-col gap-2 border-b border-(--border) pb-4">
       <button
         type="button"
         onClick={() => setFilterOpen((p) => !p)}
