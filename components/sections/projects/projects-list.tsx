@@ -437,7 +437,14 @@ export function ProjectsList({
             href="/projects"
             className="inline-flex items-center gap-2 font-body-sm font-light text-(--subtext) transition-colors hover:text-(--accent)"
           >
-            <span>{copy.viewAllProjects}</span>
+            <span>
+              <DiaTextReveal
+                text={copy.viewAllProjects}
+                delay={0.4}
+                duration={1.2}
+                textColor="var(--subtext)"
+              />
+            </span>
             <span className="text-[10px] opacity-60">
               {copy.stacksCount(totalGroupCount)}
             </span>
