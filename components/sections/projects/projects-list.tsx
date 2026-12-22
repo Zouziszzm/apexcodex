@@ -278,7 +278,10 @@ export function ProjectsList({
 
   return (
     <section ref={containerRef} className="w-full flex flex-col gap-2">
-      <div className="relative pb-2 mb-2 flex items-baseline justify-between">
+      <div
+        data-locale-blur
+        className="relative pb-2 mb-2 flex items-baseline justify-between"
+      >
         <div
           ref={headerLineRef}
           className="absolute bottom-0 left-0 w-full h-px bg-(--border)"
@@ -288,7 +291,7 @@ export function ProjectsList({
               : { transform: "scaleX(0)", transformOrigin: "left" }
           }
         />
-        <h2 data-locale-blur className="font-body-sm font-medium">
+        <h2 className="font-body-sm font-medium">
           {isFull ? (
             <span className="text-(--body)">{resolvedTitle}</span>
           ) : (
