@@ -54,9 +54,10 @@ export const ContactSection = () => {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: containerRef.current,
-          start: "top 85%",
+          start: "top 100%",
           toggleActions: "play none none none",
         },
+        delay: 4.05,
       });
 
       tl.fromTo(
@@ -93,7 +94,7 @@ export const ContactSection = () => {
         <h2 className="font-body-sm font-medium">
           <DiaTextReveal
             text={copy.contactHeading}
-            delay={0.2}
+            delay={4.05}
             duration={1.2}
             textColor="var(--body)"
           />
@@ -105,8 +106,8 @@ export const ContactSection = () => {
           <p className="font-light text-[13px] text-(--subtext) leading-relaxed">
             <DiaTextReveal
               text={copy.contactMessage}
-              delay={0.4}
-              duration={1.5}
+              delay={4.2}
+              duration={0.8}
               textColor="var(--subtext)"
             />
           </p>
@@ -129,7 +130,7 @@ export const ContactSection = () => {
               >
                 <DiaTextReveal
                   text={link.label}
-                  delay={0.6 + index * 0.1}
+                  delay={4.35 + index * 0.1}
                   duration={1}
                   textColor="var(--body)"
                 />

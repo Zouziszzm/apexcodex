@@ -226,9 +226,9 @@ export default function ProjectContent({
           {
             opacity: 1,
             y: 0,
-            duration: 1.0,
+            duration: 0.8,
             ease: "power2.out",
-            delay: 0.2,
+            delay: 0.8,
           },
         );
       }
@@ -239,9 +239,9 @@ export default function ProjectContent({
           {
             opacity: 1,
             y: 0,
-            duration: 0.8,
+            duration: 0.7,
             ease: "power2.out",
-            delay: 0.3,
+            delay: 1.0,
           },
         );
       }
@@ -252,9 +252,9 @@ export default function ProjectContent({
           {
             opacity: 1,
             y: 0,
-            duration: 1.0,
+            duration: 0.8,
+            delay: 1.15,
             ease: "power2.out",
-            delay: 0.8,
           },
         );
       }
@@ -407,7 +407,7 @@ export default function ProjectContent({
                       className="text-body-sm font-light transition-opacity flex items-center gap-2 border-b border-transparent hover:border-(--body)/20 pb-0.5 underline-offset-4"
                     >
                       <ExternalLink size={12} className="opacity-100" />
-                      <DiaTextReveal text="GitHub" delay={0.8} />
+                      <DiaTextReveal text="GitHub" delay={2.5} duration={0.8} />
                     </a>
                   )}
                   {project.liveUrl && (
@@ -418,7 +418,7 @@ export default function ProjectContent({
                       className="text-body-sm font-light transition-opacity flex items-center gap-2 border-b border-transparent hover:border-(--body)/20 pb-0.5 underline-offset-4"
                     >
                       <ExternalLink size={12} className="opacity-100" />
-                      <DiaTextReveal text={copy.liveSite} delay={0.8} />
+                      <DiaTextReveal text={copy.liveSite} delay={2.5} duration={0.8} />
                     </a>
                   )}
                 </div>
@@ -429,16 +429,16 @@ export default function ProjectContent({
           <div className="mt-2 flex w-full min-w-0 flex-col gap-0">
             <div className="flex justify-between items-center py-3.5">
               <span className="text-caption font-light opacity-40 ">
-                <DiaTextReveal text={copy.dateLabel} delay={0.7} />
+                <DiaTextReveal text={copy.dateLabel} delay={2.65} duration={0.8} />
               </span>
               <span className="text-caption font-light ">
-                <DiaTextReveal text={project.date} delay={0.7} />
+                <DiaTextReveal text={project.date} delay={2.65} duration={0.8} />
               </span>
             </div>
             {project.contributedTo && project.github && (
               <div className="flex justify-between items-center py-3.5">
                 <span className="text-caption font-light opacity-40">
-                  <DiaTextReveal text={copy.contributedToLabel} delay={0.72} />
+                  <DiaTextReveal text={copy.contributedToLabel} delay={2.75} duration={0.8} />
                 </span>
                 <a
                   href={project.github}
@@ -446,32 +446,32 @@ export default function ProjectContent({
                   rel="noopener noreferrer"
                   className="text-caption font-light text-right max-w-[60%] truncate border-b border-transparent transition-colors hover:border-(--body)/20"
                 >
-                  <DiaTextReveal text={project.contributedTo} delay={0.72} />
+                  <DiaTextReveal text={project.contributedTo} delay={2.75} duration={0.8} />
                 </a>
               </div>
             )}
             <div className="flex justify-between items-center py-3.5 ">
               <span className="text-caption font-light opacity-40">
-                <DiaTextReveal text={copy.contributionLabel} delay={0.75} />
+                <DiaTextReveal text={copy.contributionLabel} delay={2.85} duration={0.8} />
               </span>
               <span className="text-caption font-light text-right max-w-[60%]">
-                <DiaTextReveal text={displayContribution} delay={0.75} />
+                <DiaTextReveal text={displayContribution} delay={2.85} duration={0.8} />
               </span>
             </div>
             <div className="flex justify-between items-center py-3.5 ">
               <span className="text-caption font-light opacity-40">
-                <DiaTextReveal text={copy.extentLabel} delay={0.8} />
+                <DiaTextReveal text={copy.extentLabel} delay={2.95} duration={0.8} />
               </span>
               <span className="text-caption font-light   ">
-                <DiaTextReveal text={displayExtent} delay={0.8} />
+                <DiaTextReveal text={displayExtent} delay={2.95} duration={0.8} />
               </span>
             </div>
             <div className="flex justify-between items-center py-3.5 ">
               <span className="text-caption font-light opacity-40">
-                <DiaTextReveal text={copy.stackLabel} delay={0.85} />
+                <DiaTextReveal text={copy.stackLabel} delay={3.05} duration={0.8} />
               </span>
               <span className="text-caption font-light   ">
-                <DiaTextReveal text={project.stack.join(", ")} delay={0.85} />
+                <DiaTextReveal text={project.stack.join(", ")} delay={3.05} duration={0.8} />
               </span>
             </div>
           </div>

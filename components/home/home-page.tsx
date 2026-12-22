@@ -95,7 +95,7 @@ const HomePage = ({ projects }: HomePageProps) => {
                     action="underline"
                     color="#b7d7f0"
                     strokeWidth={2}
-                    delay={hlDelay(1500)}
+                    delay={hlDelay(750)}
                     padding={2}
                   >
                     React
@@ -106,7 +106,7 @@ const HomePage = ({ projects }: HomePageProps) => {
                     action="underline"
                     color="#d8c7f2"
                     strokeWidth={2}
-                    delay={hlDelay(1600)}
+                    delay={hlDelay(820)}
                     padding={2}
                   >
                     TypeScript
@@ -117,7 +117,7 @@ const HomePage = ({ projects }: HomePageProps) => {
                     action="underline"
                     color="#f2c9c9"
                     strokeWidth={2}
-                    delay={hlDelay(1700)}
+                    delay={hlDelay(890)}
                     padding={2}
                   >
                     Rust
@@ -128,7 +128,7 @@ const HomePage = ({ projects }: HomePageProps) => {
                     action="underline"
                     color="#cfe8cf"
                     strokeWidth={2}
-                    delay={hlDelay(1800)}
+                    delay={hlDelay(960)}
                     padding={2}
                   >
                     Go
@@ -139,7 +139,7 @@ const HomePage = ({ projects }: HomePageProps) => {
                     action="underline"
                     color="#FF7477"
                     strokeWidth={2}
-                    delay={hlDelay(1900)}
+                    delay={hlDelay(1030)}
                     padding={2}
                   >
                     Tauri
@@ -161,7 +161,7 @@ const HomePage = ({ projects }: HomePageProps) => {
                     action="underline"
                     color="#b7d7f0"
                     strokeWidth={2}
-                    delay={hlDelay(1500)}
+                    delay={hlDelay(750)}
                     padding={2}
                   >
                     React
@@ -172,7 +172,7 @@ const HomePage = ({ projects }: HomePageProps) => {
                     action="underline"
                     color="#d8c7f2"
                     strokeWidth={2}
-                    delay={hlDelay(1600)}
+                    delay={hlDelay(820)}
                     padding={2}
                   >
                     TypeScript
@@ -183,7 +183,7 @@ const HomePage = ({ projects }: HomePageProps) => {
                     action="underline"
                     color="#f2c9c9"
                     strokeWidth={2}
-                    delay={hlDelay(1700)}
+                    delay={hlDelay(890)}
                     padding={2}
                   >
                     Rust
@@ -194,7 +194,7 @@ const HomePage = ({ projects }: HomePageProps) => {
                     action="underline"
                     color="#cfe8cf"
                     strokeWidth={2}
-                    delay={hlDelay(1800)}
+                    delay={hlDelay(960)}
                     padding={2}
                   >
                     Go
@@ -205,7 +205,7 @@ const HomePage = ({ projects }: HomePageProps) => {
                     action="underline"
                     color="#FF7477"
                     strokeWidth={2}
-                    delay={hlDelay(1900)}
+                    delay={hlDelay(1030)}
                     padding={2}
                   >
                     Tauri
@@ -225,7 +225,7 @@ const HomePage = ({ projects }: HomePageProps) => {
             <DiaTextReveal
               textColor="var(--subtext)"
               lineHeightGap="var(--lh-body)"
-              delay={1.0}
+              delay={1.35}
               duration={1.5}
             >
               {isJp ? (
@@ -236,7 +236,7 @@ const HomePage = ({ projects }: HomePageProps) => {
                     action="underline"
                     color="#d8c7f2"
                     strokeWidth={2}
-                    delay={hlDelay(2400)}
+                    delay={hlDelay(1550)}
                     padding={2}
                   >
                     海外・グローバルな機会
@@ -251,7 +251,7 @@ const HomePage = ({ projects }: HomePageProps) => {
                     action="underline"
                     color="#d8c7f2"
                     strokeWidth={2}
-                    delay={hlDelay(2400)}
+                    delay={hlDelay(1550)}
                     padding={2}
                   >
                     international opportunities
@@ -275,7 +275,7 @@ const HomePage = ({ projects }: HomePageProps) => {
               data-locale-blur
               className="text-center w-full font-light text-[12px] whitespace-normal sm:whitespace-nowrap mt-4"
             >
-              <DiaTextReveal textColor="var(--subtext)" delay={0.6}>
+              <DiaTextReveal textColor="var(--subtext)" delay={2.15}>
                 <>
                   {copy.voxelTitle}
                   <span className="font-extralight">{copy.voxelSubtitle}</span>

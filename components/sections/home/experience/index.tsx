@@ -240,9 +240,10 @@ export const ExperienceSection = () => {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: containerRef.current,
-          start: "top 85%",
-          toggleActions: "play none none none",
+          start: "top 95%",
+          once: true,
         },
+        delay: 2.35,
       });
 
       tl.fromTo(
@@ -295,15 +296,15 @@ export const ExperienceSection = () => {
         <h2 className="font-body-sm font-medium">
           <DiaTextReveal
             text={copy.experienceHeading}
-            delay={0.2}
-            duration={1.2}
+            delay={2.35}
+            duration={0.8}
             textColor="var(--body)"
           />
         </h2>
         <span className="font-body-sm font-medium text-(--subtext)">
           <DiaTextReveal
             text={copy.yearsUnit(totalYears)}
-            delay={0.4}
+            delay={2.4}
             duration={1.2}
             textColor="var(--subtext)"
           />
@@ -331,14 +332,14 @@ export const ExperienceSection = () => {
               >
                 <DiaTextReveal
                   text={`0${jobs.length}`}
-                  delay={0.4}
-                  duration={1.2}
+                  delay={2.55}
+                  duration={0.8}
                   textColor="var(--subtext)"
                   className="opacity-40 company-reveal"
                 />
                 <DiaTextReveal
                   text={jobs[0].company}
-                  delay={0.4}
+                  delay={2.55}
                   duration={1.2}
                   textColor="var(--body)"
                   className="company-reveal"
@@ -454,7 +455,7 @@ export const ExperienceSection = () => {
               <span>
                 <DiaTextReveal
                   text={copy.pastExperience}
-                  delay={0.8}
+                  delay={3.05}
                   duration={1.2}
                   textColor="var(--subtext)"
                 />

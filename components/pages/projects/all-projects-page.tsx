@@ -26,8 +26,31 @@ export default function AllProjectsPage({ projects }: AllProjectsPageProps) {
     () => {
       gsap.fromTo(
         containerRef.current,
-        { opacity: 0, y: 16 },
-        { opacity: 1, y: 0, duration: 0.9, ease: "power3.out", delay: 0.15 },
+        { opacity: 0, y: 10 },
+        { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", delay: 0.0 },
+      );
+      gsap.fromTo(
+        containerRef.current?.querySelectorAll("header > *") ?? [],
+        { opacity: 0, y: 10 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.7,
+          stagger: 0.15,
+          ease: "power3.out",
+          delay: 0.2,
+        },
+      );
+      gsap.fromTo(
+        containerRef.current?.querySelectorAll("section") ?? [],
+        { opacity: 0, y: 12 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.75,
+          ease: "power3.out",
+          delay: 0.55,
+        },
       );
     },
     { scope: containerRef },
@@ -36,7 +59,7 @@ export default function AllProjectsPage({ projects }: AllProjectsPageProps) {
   return (
     <main
       ref={containerRef}
-      className="relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col px-6 pt-24 text-(--body)"
+      className="relative mx-auto flex min-h-[calc(100vh-6rem)] w-full max-w-[1440px] flex-1 flex-col px-6 pt-24 pb-16 text-(--body)"
     >
       <nav
         data-locale-blur

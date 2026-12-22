@@ -177,9 +177,10 @@ export function ProjectsList({
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: containerRef.current,
-          start: "top 85%",
+          start: "top 100%",
           toggleActions: "play none none none",
         },
+        delay: 3.65,
       });
 
       tl.fromTo(
@@ -293,8 +294,8 @@ export function ProjectsList({
           ) : (
             <DiaTextReveal
               text={resolvedTitle}
-              delay={0.2}
-              duration={1.2}
+              delay={3.65}
+              duration={0.8}
               textColor="var(--body)"
             />
           )}
@@ -307,8 +308,8 @@ export function ProjectsList({
             ) : (
               <DiaTextReveal
                 text={String(projects.length).padStart(2, "0")}
-                delay={0.4}
-                duration={1.2}
+                delay={3.75}
+                duration={0.8}
                 textColor="var(--subtext)"
               />
             )}
@@ -356,20 +357,6 @@ export function ProjectsList({
                       >
                         {formatGroupLabel(group, locale)}
                       </span>
-                      <div
-                        ref={(el) => {
-                          groupTitleLineRefs.current[group] = el;
-                        }}
-                        className="h-px w-full bg-(--body) relative overflow-hidden"
-                        style={
-                          isFull
-                            ? undefined
-                            : {
-                                transform: "scaleX(0)",
-                                transformOrigin: "left",
-                              }
-                        }
-                      />
                     </span>
                     <div
                       ref={(el) => {
@@ -440,13 +427,18 @@ export function ProjectsList({
             <span>
               <DiaTextReveal
                 text={copy.viewAllProjects}
-                delay={0.4}
+                delay={3.85}
                 duration={1.2}
                 textColor="var(--subtext)"
               />
             </span>
             <span className="text-[10px] opacity-60">
-              {copy.stacksCount(totalGroupCount)}
+              <DiaTextReveal
+                text={copy.stacksCount(totalGroupCount)}
+                delay={3.9}
+                duration={0.8}
+                textColor="var(--subtext)"
+              />
             </span>
           </TransitionLink>
         </div>
