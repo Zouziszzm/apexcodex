@@ -13,7 +13,9 @@ export const PROJECT_GROUP_ORDER = [
   "professional",
   "rust",
   "typescript",
+  "ai",
   "opensource",
+  "lab",
   "flutter",
   "tauri",
 ] as const;
@@ -27,6 +29,8 @@ export function formatGroupLabel(
   }
   if (group === "opensource") return "Open Source";
   if (group === "professional") return "Professional Works";
+  if (group === "ai") return "AI";
+  if (group === "lab") return "Lab";
   return group.charAt(0).toUpperCase() + group.slice(1);
 }
 

@@ -171,4 +171,26 @@ Served as **Frontend Lead**, guiding a team of frontend developers across a **5-
     markdown: true,
     portfolioMode: "summary",
   },
+  {
+    id: "lab--apple-cursor",
+    title: "Apple Cursor (Windows)",
+    subtext:
+      "Custom macOS-style cursor setup for Windows with HiDPI support.",
+    date: "2026",
+    description: `A custom **macOS-style cursor pack** configured for **Windows** with HiDPI support (macOS & macOS White variants).
+
+Based on the open-source [ful1e5/apple_cursor](https://github.com/ful1e5/apple_cursor) project, packaged with Windows build configs (\`configs/win_*.build.toml\`), SVGs, and prebuilt cursor variants for a clean Apple-like pointer experience on Windows.`,
+    github:
+      "https://github.com/Zouziszzm/miscellaneous/tree/main/cursor/apple-cursor",
+    images: [],
+    tags: ["Windows", "OS Customization", "Cursor"],
+    contribution: "Curated & Configured",
+    extent: ["OS Customization"],
+    stack: ["SVG", "Windows"],
+    category: "Personal",
+    group: "lab",
+    order: 1,
+    markdown: true,
+    portfolioMode: "summary",
+  },
 ];

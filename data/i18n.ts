@@ -107,6 +107,8 @@ export const GROUP_LABELS_JP: Record<string, string> = {
   opensource: "オープンソース",
   rust: "Rust",
   typescript: "TypeScript",
+  ai: "AI",
+  lab: "ラボ",
   tauri: "Tauri",
   flutter: "Flutter",
 };
