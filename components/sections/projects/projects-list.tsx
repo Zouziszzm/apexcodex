@@ -431,7 +431,7 @@ export function ProjectsList({
         })}
       </div>
 
-      {showViewAllLink && totalGroupCount > groupNames.length && (
+      {showViewAllLink && (
         <div data-locale-blur className="pt-2">
           <TransitionLink
             href="/projects"
