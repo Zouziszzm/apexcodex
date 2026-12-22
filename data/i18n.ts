@@ -8,7 +8,7 @@ export const UI_COPY: Record<
     voxelTitle: string;
     voxelSubtitle: string;
     experienceHeading: string;
-    yearsUnit: (years: string) => string;
+    yearsUnit: (years: number, months: number) => string;
     pastExperience: string;
     showPastExperience: string;
     hidePastExperience: string;
@@ -40,7 +40,12 @@ export const UI_COPY: Record<
     voxelTitle: "Heart of the Forest — ",
     voxelSubtitle: "A quiet spirit wandering the deep woods.",
     experienceHeading: "01 Experience",
-    yearsUnit: (years) => `${years} Years`,
+    yearsUnit: (years, months) => {
+      const y = `${years} year${years === 1 ? "" : "s"}`;
+      const m = `${months} month${months === 1 ? "" : "s"}`;
+      if (years > 0 && months > 0) return `${y} ${m}`;
+      return years > 0 ? y : m;
+    },
     pastExperience: "Past Experience",
     showPastExperience: "Show past experience",
     hidePastExperience: "Hide past experience",
@@ -73,7 +78,10 @@ export const UI_COPY: Record<
     voxelTitle: "森の心 — ",
     voxelSubtitle: "深い森を静かにさまよう小さな精霊。",
     experienceHeading: "01 職務経歴",
-    yearsUnit: (years) => `${years} 年`,
+    yearsUnit: (years, months) => {
+      if (years > 0 && months > 0) return `${years}年 ${months}ヶ月`;
+      return years > 0 ? `${years}年` : `${months}ヶ月`;
+    },
     pastExperience: "過去の経歴",
     showPastExperience: "過去の経歴を表示",
     hidePastExperience: "過去の経歴を閉じる",

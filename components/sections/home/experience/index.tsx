@@ -73,7 +73,8 @@ export const ExperienceSection = () => {
     return acc + Math.max(0, diff);
   }, 0);
 
-  const totalYears = (totalMonths / 12).toFixed(1);
+  const totalYears = Math.floor(totalMonths / 12);
+  const totalRemMonths = totalMonths % 12;
 
   const autoCloseTimers = useRef<Record<number, NodeJS.Timeout>>({});
   const pastExpTimer = useRef<NodeJS.Timeout | null>(null);
@@ -303,7 +304,7 @@ export const ExperienceSection = () => {
         </h2>
         <span className="font-body-sm font-medium text-(--subtext)">
           <DiaTextReveal
-            text={copy.yearsUnit(totalYears)}
+            text={copy.yearsUnit(totalYears, totalRemMonths)}
             delay={2.4}
             duration={1.2}
             textColor="var(--subtext)"
