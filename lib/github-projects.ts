@@ -570,12 +570,16 @@ async function fetchRepoProjects(
         return `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${folder.name}/${img.replace(/^\.\//, "")}`;
       });
 
+      const jpMatch = readmeText.match(/<!--\s*portfolio-jp\s*\n([\s\S]*?)\n\s*-->/);
+      const descriptionJp = jpMatch ? jpMatch[1].trim() : undefined;
+
       return {
         id,
         title,
         subtext,
         date,
         description: description || rootSummary?.summary || "",
+        descriptionJp,
         technicalDetails,
         detailsCollapsed:
           frontmatter.detailsCollapsed ??

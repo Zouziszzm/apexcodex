@@ -22,6 +22,7 @@ export interface Project {
   category: "Personal" | "Commercial" | "Freelance" | "Professional";
   liveUrl?: string;
   markdown?: boolean;
+  descriptionJp?: string;
   group?: string;
   order?: number;
   portfolioMode?: "metadata-only" | "summary" | "summary-collapsible";

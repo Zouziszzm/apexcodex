@@ -265,7 +265,7 @@ export default function ProjectContent({
   const rawDescription =
     jpProj?.description ??
     (typeof project.description === "string" ? project.description : "");
-  const description = rawDescription.trim();
+  const description = (isJp && project.descriptionJp ? project.descriptionJp : rawDescription).trim();
   const showDescription =
     description.length > 0 || typeof project.description !== "string";
   const showTechnicalDetails = Boolean(project.technicalDetails);
