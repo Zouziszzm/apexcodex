@@ -18,12 +18,28 @@ import {
 } from "@/lib/shimmer-text";
 import { SKILL_CATEGORIES } from "@/data/skills";
 
+const PRIMARY_PURPLE_COLORS = [
+  "#f3e8ff",
+  "#e9d5ff",
+  "#d8b4fe",
+  "#f0abfc",
+  "#e9d5ff",
+];
+
+const MODERATE_BLUE_COLORS = [
+  "#dbeafe",
+  "#bfdbfe",
+  "#93c5fd",
+  "#bfdbfe",
+  "#dbeafe",
+];
+
 const LEARNING_SHIMMER_COLORS = [
-  "#059669",
-  "#10b981",
-  "#6ee7b7",
-  "#10b981",
-  "#059669",
+  "#e6fffb",
+  "#ccfbf1",
+  "#99f6e4",
+  "#ccfbf1",
+  "#e6fffb",
 ];
 
 function AppleLogo({ className = "w-3.5 h-3.5" }: { className?: string }) {
@@ -73,32 +89,64 @@ function isHardwareEgg(name: string) {
   );
 }
 
+function buildWideShimmerGradient(
+  pos: number,
+  colors: string[],
+  textColor: string,
+  bandHalf: number,
+) {
+  const bandStart = pos - bandHalf;
+  const bandEnd = pos + bandHalf;
+
+  if (bandStart >= 100 || bandEnd <= 0) {
+    return `linear-gradient(90deg, ${textColor}, ${textColor})`;
+  }
+
+  const n = colors.length;
+  const parts: string[] = [];
+
+  if (bandStart > 0) {
+    parts.push(`${textColor} 0%`, `${textColor} ${bandStart.toFixed(2)}%`);
+  }
+
+  colors.forEach((c, i) => {
+    const pct = n === 1 ? pos : bandStart + (i / (n - 1)) * bandHalf * 2;
+    parts.push(`${c} ${pct.toFixed(2)}%`);
+  });
+
+  if (bandEnd < 100) {
+    parts.push(`${textColor} ${bandEnd.toFixed(2)}%`, `${textColor} 100%`);
+  }
+
+  return `linear-gradient(90deg, ${parts.join(", ")})`;
+}
+
 function getShimmerConfig(level?: string) {
   if (level === "Primary" || level === "Native / Fluent" || level === "Fluent") {
     return {
-      colors: SHIMMER_COLORS,
-      baseColor: "var(--body)",
-      duration: 1.25,
-      repeatDelay: 0.45,
-      sparkle: true,
+      colors: PRIMARY_PURPLE_COLORS,
+      baseColor: "#c084fc",
+      duration: 2.2,
+      repeatDelay: 0.6,
+      bandHalf: 42,
     };
   }
   if (level === "Intermediate" || level === "Low-Intermediate") {
     return {
-      colors: SHIMMER_COLORS,
-      baseColor: "var(--subtext)",
-      duration: 2.8,
-      repeatDelay: 1.9,
-      sparkle: false,
+      colors: MODERATE_BLUE_COLORS,
+      baseColor: "#60a5fa",
+      duration: 2.2,
+      repeatDelay: 0.6,
+      bandHalf: 32,
     };
   }
   if (level === "Learning") {
     return {
       colors: LEARNING_SHIMMER_COLORS,
-      baseColor: "#059669",
+      baseColor: "#5eead4",
       duration: 2.2,
-      repeatDelay: 1.0,
-      sparkle: false,
+      repeatDelay: 0.6,
+      bandHalf: 30,
     };
   }
   return null;
@@ -114,7 +162,6 @@ function LoopedShimmerText({
   className?: string;
 }) {
   const spanRef = useRef<HTMLSpanElement>(null);
-  const sparkRef = useRef<HTMLSpanElement>(null);
   const config = getShimmerConfig(level);
 
   useEffect(() => {
@@ -127,48 +174,34 @@ function LoopedShimmerText({
     ).matches;
     if (reduced) return;
 
-    const state = { pos: SHIMMER_SWEEP_START };
-    el.style.backgroundImage = buildShimmerGradient(
+    const startPos = -cfg.bandHalf;
+    const endPos = 100 + cfg.bandHalf;
+    const state = { pos: startPos };
+    el.style.backgroundImage = buildWideShimmerGradient(
       state.pos,
       cfg.colors,
       cfg.baseColor,
+      cfg.bandHalf,
     );
 
     const tween = gsap.to(state, {
-      pos: SHIMMER_SWEEP_END,
+      pos: endPos,
       duration: cfg.duration,
       repeat: -1,
       repeatDelay: cfg.repeatDelay,
-      ease: "power2.inOut",
+      ease: "power1.inOut",
       onUpdate: () => {
-        el.style.backgroundImage = buildShimmerGradient(
+        el.style.backgroundImage = buildWideShimmerGradient(
           state.pos,
           cfg.colors,
           cfg.baseColor,
+          cfg.bandHalf,
         );
       },
     });
 
-    const sparkTween = sparkRef.current
-      ? gsap.fromTo(
-          sparkRef.current,
-          { opacity: 0.15, scale: 0.75, rotate: 0 },
-          {
-            opacity: 0.9,
-            scale: 1.05,
-            rotate: 45,
-            duration: 0.9,
-            repeat: -1,
-            yoyo: true,
-            repeatDelay: 0.5,
-            ease: "sine.inOut",
-          },
-        )
-      : null;
-
     return () => {
       tween.kill();
-      sparkTween?.kill();
     };
   }, [level]);
 
@@ -177,27 +210,16 @@ function LoopedShimmerText({
   }
 
   return (
-    <span className="inline-flex items-center gap-1.5">
-      <span
-        ref={spanRef}
-        className={`inline-block bg-clip-text text-transparent ${className}`}
-        style={{
-          backgroundImage: `linear-gradient(90deg, ${config.baseColor}, ${config.baseColor})`,
-          WebkitBackgroundClip: "text",
-          WebkitTextFillColor: "transparent",
-        }}
-      >
-        {text}
-      </span>
-      {config.sparkle && (
-        <span
-          ref={sparkRef}
-          aria-hidden="true"
-          className="inline-flex items-center text-(--accent)/80 select-none"
-        >
-          <MinimalSpark className="w-2.5 h-2.5" />
-        </span>
-      )}
+    <span
+      ref={spanRef}
+      className={`inline-block bg-clip-text text-transparent opacity-75 ${className}`}
+      style={{
+        backgroundImage: `linear-gradient(90deg, ${config.baseColor}, ${config.baseColor})`,
+        WebkitBackgroundClip: "text",
+        WebkitTextFillColor: "transparent",
+      }}
+    >
+      {text}
     </span>
   );
 }
@@ -208,7 +230,32 @@ export default function SkillsPage() {
   const isJp = locale === "jp";
   const containerRef = useRef<HTMLDivElement>(null);
   const contentRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const itemPulseRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const eggRefs = useRef<Record<string, HTMLSpanElement | null>>({});
+
+  const onItemHover = (key: string) => {
+    const pulse = itemPulseRefs.current[key];
+    if (!pulse) return;
+    gsap.fromTo(
+      pulse,
+      { x: "-100%", opacity: 0 },
+      {
+        x: "100%",
+        opacity: 1,
+        duration: 1.2,
+        repeat: -1,
+        repeatDelay: 0.2,
+        ease: "power2.inOut",
+      },
+    );
+  };
+
+  const onItemLeave = (key: string) => {
+    const pulse = itemPulseRefs.current[key];
+    if (!pulse) return;
+    gsap.killTweensOf(pulse);
+    gsap.set(pulse, { x: "-100%", opacity: 0 });
+  };
 
   const [openIds, setOpenIds] = useState<Record<string, boolean>>({});
 
@@ -326,17 +373,27 @@ export default function SkillsPage() {
         <HeaderControls />
       </div>
 
-      <div className="mx-auto flex w-full min-w-0 max-w-3xl flex-col gap-8 pt-8">
+      <div className="mx-auto flex w-full min-w-0 max-w-3xl flex-col gap-6 pt-8">
         <header data-locale-blur className="flex flex-col gap-2">
-          <h1 className="font-medium text-[var(--font-body-sm)]">
-            <DiaTextReveal
-              text={isJp ? "スキル" : "Skills"}
-              delay={0.15}
-              duration={1.2}
-              textColor="var(--body)"
-            />
-          </h1>
-          <p className="font-light text-[13px] text-(--subtext) leading-relaxed">
+          <div className="flex items-baseline justify-between border-b border-(--border) pb-2">
+            <h1 className="font-medium text-[var(--font-body-sm)]">
+              <DiaTextReveal
+                text={isJp ? "スキル" : "Skills"}
+                delay={0.15}
+                duration={1.2}
+                textColor="var(--body)"
+              />
+            </h1>
+            <span className="font-body-sm font-medium text-(--subtext)">
+              <DiaTextReveal
+                text={countText}
+                delay={0.3}
+                duration={1.2}
+                textColor="var(--subtext)"
+              />
+            </span>
+          </div>
+          <p className="font-light text-[13px] text-(--subtext) leading-relaxed pt-1">
             <DiaTextReveal
               text={subtitleText}
               delay={0.3}
@@ -347,57 +404,22 @@ export default function SkillsPage() {
         </header>
 
         <section className="w-full flex flex-col gap-2">
-          <div className="flex flex-wrap items-center gap-5 pb-3 text-[11px] font-light text-(--subtext)">
-            <span className="inline-flex items-center gap-1.5">
-              <LoopedShimmerText
-                text={isJp ? "メイン" : "Primary"}
-                level="Primary"
-                className="font-medium"
-              />
-              <span className="opacity-60">
-                {isJp ? "主力" : "most used"}
-              </span>
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <LoopedShimmerText
-                text={isJp ? "中級" : "Moderate"}
-                level="Intermediate"
-                className="font-normal"
-              />
-              <span className="opacity-60">
-                {isJp ? "実務経験あり" : "secondary"}
-              </span>
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <LoopedShimmerText
-                text={isJp ? "学習中" : "Learning"}
-                level="Learning"
-                className="font-normal"
-              />
-              <span className="opacity-60">
-                {isJp ? "探索中" : "exploring"}
-              </span>
-            </span>
-          </div>
-
-          <div className="relative pb-2 mb-2 flex items-baseline justify-between">
-            <div className="absolute bottom-0 left-0 w-full h-px bg-(--border)" />
-            <h2 data-locale-blur className="font-body-sm font-medium">
-              <DiaTextReveal
-                text={isJp ? "02 スキル" : "02 Skills"}
-                delay={0.2}
-                duration={1.2}
-                textColor="var(--body)"
-              />
-            </h2>
-            <span className="font-body-sm font-medium text-(--subtext)">
-              <DiaTextReveal
-                text={countText}
-                delay={0.35}
-                duration={1.2}
-                textColor="var(--subtext)"
-              />
-            </span>
+          <div className="flex flex-wrap items-center gap-5 pb-3 text-[11px] font-light">
+            <LoopedShimmerText
+              text={isJp ? "主力" : "most used"}
+              level="Primary"
+              className="text-[11px] font-light"
+            />
+            <LoopedShimmerText
+              text={isJp ? "実務経験あり" : "secondary"}
+              level="Intermediate"
+              className="text-[11px] font-light"
+            />
+            <LoopedShimmerText
+              text={isJp ? "探索中" : "exploring"}
+              level="Learning"
+              className="text-[11px] font-light"
+            />
           </div>
 
           <div data-locale-blur className="flex flex-col gap-2">
@@ -467,13 +489,19 @@ export default function SkillsPage() {
                         return (
                           <li
                             key={item.name}
-                            className="skill-item flex items-baseline justify-between gap-4 font-body-sm font-light text-(--subtext)"
+                            onMouseEnter={() =>
+                              onItemHover(`${category.id}-${item.name}`)
+                            }
+                            onMouseLeave={() =>
+                              onItemLeave(`${category.id}-${item.name}`)
+                            }
+                            className="skill-item flex items-center gap-3 font-body-sm font-light text-(--subtext)"
                           >
                             {hasEgg ? (
                               <button
                                 type="button"
                                 onClick={() => triggerEgg(item.name)}
-                                className="text-left text-(--body)/90 hover:text-(--accent) transition-colors inline-flex items-center gap-2"
+                                className="text-left text-(--body)/90 hover:text-(--accent) transition-colors inline-flex items-center gap-2 shrink-0"
                               >
                                 <span>{item.name}</span>
                                 <span
@@ -489,7 +517,7 @@ export default function SkillsPage() {
                               <LoopedShimmerText
                                 text={item.name}
                                 level={item.level}
-                                className="font-light"
+                                className="text-xs font-light shrink-0"
                               />
                             ) : (
                               <DiaTextReveal
@@ -497,14 +525,34 @@ export default function SkillsPage() {
                                 delay={catDelay + 0.1 + itemIdx * 0.03}
                                 duration={0.9}
                                 textColor="var(--body)"
+                                className="text-xs shrink-0"
                               />
                             )}
                             {(item.level || item.levelJp) && (
-                              <span className="font-light text-xs text-(--subtext)/70 shrink-0">
-                                {isJp
-                                  ? item.levelJp || item.level
-                                  : item.level}
-                              </span>
+                              <>
+                                <span
+                                  aria-hidden="true"
+                                  className="relative h-px flex-1 overflow-hidden bg-(--border)/60"
+                                >
+                                  <div
+                                    ref={(el) => {
+                                      itemPulseRefs.current[
+                                        `${category.id}-${item.name}`
+                                      ] = el;
+                                    }}
+                                    className="absolute inset-0 bg-gradient-to-r from-transparent via-(--accent) to-transparent"
+                                    style={{
+                                      transform: "translateX(-100%)",
+                                      opacity: 0,
+                                    }}
+                                  />
+                                </span>
+                                <span className="font-light text-xs text-(--subtext)/35 shrink-0">
+                                  {isJp
+                                    ? item.levelJp || item.level
+                                    : item.level}
+                                </span>
+                              </>
                             )}
                           </li>
                         );
