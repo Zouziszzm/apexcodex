@@ -149,7 +149,7 @@ function ProjectGallery({
 
   return (
     <>
-      <section className="mt-6 w-full group" aria-label="Project Visual">
+      <section data-locale-blur className="mt-6 w-full group" aria-label="Project Visual">
         <div
           ref={imageRef}
           className="aspect-[1.6/1] border border-(--accent)/10 bg-(--accent)/5 flex items-center justify-center relative overflow-hidden transition-all duration-700 opacity-0"
