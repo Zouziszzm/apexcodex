@@ -190,7 +190,7 @@ export default function ProjectContent({
         );
       }
     },
-    { scope: containerRef, dependencies: [project] },
+    { scope: containerRef, dependencies: [project.id] },
   );
 
   const rawDescription =
