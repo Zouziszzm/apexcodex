@@ -132,6 +132,76 @@ function RelatedProjectLinks({
   );
 }
 
+function ProjectGallery({
+  images,
+  displayTitle,
+  imageRef,
+  thumbsRef,
+}: {
+  images: string[];
+  displayTitle: string;
+  imageRef: React.RefObject<HTMLDivElement | null>;
+  thumbsRef: React.RefObject<HTMLDivElement | null>;
+}) {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  if (images.length === 0) return null;
+
+  return (
+    <>
+      <section className="mt-6 w-full group" aria-label="Project Visual">
+        <div
+          ref={imageRef}
+          className="aspect-[1.6/1] border border-(--accent)/10 bg-(--accent)/5 flex items-center justify-center relative overflow-hidden transition-all duration-700 opacity-0"
+        >
+          <Image
+            src={images[currentImageIndex]}
+            alt={`${displayTitle} screenshot ${currentImageIndex + 1}`}
+            fill
+            sizes="(max-width: 768px) 100vw, 72rem"
+            className="object-contain opacity-90 transition-all duration-1000"
+            priority
+          />
+        </div>
+      </section>
+
+      {images.length > 1 && (
+        <nav
+          className="mt-6 flex justify-center gap-4 transition-opacity duration-700 opacity-0"
+          ref={thumbsRef}
+          aria-label="Gallery thumbnails"
+        >
+          {images.map((img, i) => (
+            <button
+              key={i}
+              onClick={() => {
+                setCurrentImageIndex(i);
+              }}
+              aria-label={`Show visual ${i + 1}`}
+              aria-pressed={currentImageIndex === i}
+              className={`w-16 h-16 border transition-all duration-700 flex items-center justify-center p-1 ${
+                currentImageIndex === i
+                  ? "border-(--accent) bg-(--accent)/10"
+                  : "border-(--accent)/10 bg-(--accent)/5 hover:border-(--accent)/50"
+              }`}
+            >
+              <div className="relative w-full h-full">
+                <Image
+                  src={img}
+                  alt={`Thumbnail ${i + 1}`}
+                  fill
+                  sizes="64px"
+                  className="object-cover opacity-80"
+                />
+              </div>
+            </button>
+          ))}
+        </nav>
+      )}
+    </>
+  );
+}
+
 export default function ProjectContent({
   project,
   prevProject,
@@ -141,7 +211,6 @@ export default function ProjectContent({
   const copy = UI_COPY[locale];
   const isJp = locale === "jp";
   const jpProj = isJp ? PROJECT_TRANSLATIONS_JP[project.id] : undefined;
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const imageRef = useRef<HTMLDivElement>(null);
   const thumbsRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -294,60 +363,12 @@ export default function ProjectContent({
           </div>
         </header>
 
-        {project.images.length > 0 && (
-          <section
-            className="mt-6 w-full group"
-            aria-label="Project Visual"
-          >
-            <div
-              ref={imageRef}
-              className="aspect-[1.6/1] border border-(--accent)/10 bg-(--accent)/5 flex items-center justify-center relative overflow-hidden transition-all duration-700 opacity-0"
-            >
-              <Image
-                src={project.images[currentImageIndex]}
-                alt={`${displayTitle} screenshot ${currentImageIndex + 1}`}
-                fill
-                sizes="(max-width: 768px) 100vw, 72rem"
-                className="object-contain opacity-90 transition-all duration-1000"
-                priority
-              />
-            </div>
-          </section>
-        )}
-
-        {project.images.length > 1 && (
-          <nav
-            className="mt-6 flex justify-center gap-4 transition-opacity duration-700 opacity-0"
-            ref={thumbsRef}
-            aria-label="Gallery thumbnails"
-          >
-            {project.images.map((img, i) => (
-              <button
-                key={i}
-                onClick={() => {
-                  setCurrentImageIndex(i);
-                }}
-                aria-label={`Show visual ${i + 1}`}
-                aria-pressed={currentImageIndex === i}
-                className={`w-16 h-16 border transition-all duration-700 flex items-center justify-center p-1 ${
-                  currentImageIndex === i
-                    ? "border-(--accent) bg-(--accent)/10"
-                    : "border-(--accent)/10 bg-(--accent)/5 hover:border-(--accent)/50"
-                }`}
-              >
-                <div className="relative w-full h-full">
-                  <Image
-                    src={img}
-                    alt={`Thumbnail ${i + 1}`}
-                    fill
-                    sizes="64px"
-                    className="object-cover opacity-80"
-                  />
-                </div>
-              </button>
-            ))}
-          </nav>
-        )}
+        <ProjectGallery
+          images={project.images}
+          displayTitle={displayTitle}
+          imageRef={imageRef}
+          thumbsRef={thumbsRef}
+        />
 
         <section
           data-locale-blur
